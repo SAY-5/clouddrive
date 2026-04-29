@@ -57,8 +57,9 @@ class StreamFeed {
         std::lock_guard g(mu_);
         if (start_ == TimePoint{}) return 0;
         auto now = std::chrono::system_clock::now();
-        auto secs =
-            std::chrono::duration_cast<std::chrono::milliseconds>(now - start_).count() / 1000.0;
+        auto ms_count =
+            std::chrono::duration_cast<std::chrono::milliseconds>(now - start_).count();
+        double secs = static_cast<double>(ms_count) / 1000.0;
         return secs > 0 ? double(bytes_seen_) / secs : 0;
     }
 
