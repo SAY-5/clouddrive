@@ -1,0 +1,28 @@
+# Hourly sync job: replicates the AWS bucket to the Azure mirror.
+# Replace bucket names + secret refs for your environment.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: clouddrive-aws-to-azure
+spec:
+  schedule: "0 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: sync
+              image: ghcr.io/say-5/clouddrive:latest
+              args: ["serve"]
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom: { secretKeyRef: { name: clouddrive-aws, key: access_key } }
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom: { secretKeyRef: { name: clouddrive-aws, key: secret_key } }
+                - name: AZURE_STORAGE_CONNECTION_STRING
+                  valueFrom: { secretKeyRef: { name: clouddrive-azure, key: connection } }
+              resources:
+                requests: { cpu: "500m", memory: "512Mi" }
+                limits: { cpu: "4", memory: "4Gi" }
