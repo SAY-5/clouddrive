@@ -21,3 +21,7 @@ add_test(NAME multipart COMMAND test_multipart)
 add_executable(test_stream test_stream.cpp)
 target_link_libraries(test_stream PRIVATE clouddrive)
 add_test(NAME stream COMMAND test_stream)
+
+add_executable(test_v4_bidir test_v4_bidir.cpp)
+target_link_libraries(test_v4_bidir PRIVATE clouddrive)
+add_test(NAME v4_bidir COMMAND test_v4_bidir)
